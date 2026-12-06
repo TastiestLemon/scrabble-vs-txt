@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://bc6q75jp4vd35"]
 
 [ext_resource type="Script" uid="uid://blnatyq7bwnp8" path="res://parse_dict.gd" id="1_lc6pg"]
+[ext_resource type="Resource" uid="uid://dlw12vdxx7bd6" path="res://nwl2023.tres" id="2_gq0c4"]
 
 [node name="ParseDict" type="Node" unique_id=625344018]
 script = ExtResource("1_lc6pg")
+nwl = ExtResource("2_gq0c4")

@@ -1,18 +1,52 @@
 extends Node
 
+@export var nwl: DictBase
+const startPath: String = "C:/Users/ellio/Downloads/scrabbleTexts"
+
 func ParseNWL():
-	var file = FileAccess.open("res://NWL2023.txt", FileAccess.READ)
-	var output = "extends Node\nclass_name DictNWL\nvar words:PackedStringArray = [\n"
+	var write = DictBase.new()
+	var file = FileAccess.open("res://nwl2023.txt", FileAccess.READ)
 	while not file.eof_reached():
 		var word = file.get_line()
 		if word.length() > 1 and word.length() <= 15:
-			output += "\"" + word + "\",\n"
-	output += "]"
-	var fileOut = FileAccess.open("res://dictionary_nwl.gd", FileAccess.WRITE)
-	fileOut.store_string(output)
+			write.words.append(word)
+			write.count.append(1)
+	ResourceSaver.save(write, "res://nwl2023.tres")
 
-func ParseOther():
-	var file = FileAccess.open("res://RomeoJuliette.txt", FileAccess.READ)
+func WriteDictionary(path: String, dict: Dictionary):
+	var write = DictBase.new()
+	var keys: PackedStringArray = dict.keys()
+	keys.sort()
+	write.words.resize(keys.size())
+	write.count.resize(keys.size())
+	for i in keys.size():
+		write.words[i] = keys[i]
+		write.count[i] = dict[keys[i]]
+		if nwl.Search(keys[i]) == -1:
+			write.uniques.append(keys[i])
+	path = path.replace("/","_").get_basename()
+	ResourceSaver.save(write, "res://dictionary/" + path + ".tres")
+
+func ParseDirectory(path: String):
+	var dir = DirAccess.open(startPath + "/" + path)
+	var dictionary: Dictionary = {}
+	dir.list_dir_begin()
+	var file_name = dir.get_next()
+	while (file_name != ""):
+		if dir.current_is_dir():
+			ParseDirectory(path + "/" + file_name)
+		else:
+			var appendDict = ParseFile(path + "/" + file_name)
+			for word in appendDict:
+				if dictionary.has(word):
+					dictionary[word] += appendDict[word]
+				else:
+					dictionary[word] = appendDict[word]
+		file_name = dir.get_next()
+	WriteDictionary(path, dictionary)
+
+func ParseFile(path: String):
+	var file = FileAccess.open(startPath + "/" + path, FileAccess.READ)
 	var dictionary: Dictionary = {}
 	# "[^a-zA-Z]" implies all letters not between a-z or A-Z
 	var onlyLetters = RegEx.create_from_string("[^a-zA-Z]")
@@ -29,18 +63,15 @@ func ParseOther():
 				dictionary[word] += 1
 			else:
 				dictionary[word] = 1
-	var output = "extends Node\nclass_name DictOther\nvar words:PackedStringArray = [\n"
-	var keys: PackedStringArray = dictionary.keys()
-	keys.sort()
-	for key in keys:
-		output += "\"" + key + "\",\n"
-	output += "]\nvar count:PackedInt32Array = [\n"
-	for key in keys:
-		output += "\"" + str(dictionary[key]) + "\",\n"
-	output += "]"
-	var fileOut = FileAccess.open("res://dictionary_other.gd", FileAccess.WRITE)
-	fileOut.store_string(output)
+	WriteDictionary(path, dictionary)
+	return dictionary
 
 func _ready() -> void:
 	#ParseNWL()
-	ParseOther()
+	var dir = DirAccess.open(startPath)
+	dir.list_dir_begin()
+	var file_name = dir.get_next()
+	while (file_name != ""):
+		if dir.current_is_dir():
+			ParseDirectory(file_name)
+		file_name = dir.get_next()

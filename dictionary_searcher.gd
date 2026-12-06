@@ -1,29 +1,27 @@
 extends Node
 
-@export var nwl: DictNWL
-@export var other: DictOther
+@export var nwl: DictBase
+@export var other: DictBase
 @export var keyboard: Keyboard
 @export var output: RichTextLabel
+@export var dropdown: OptionButton
 
 @onready var OriginalText = output.text
+const dictPath = "res://Dictionary"
 
-func Search(toFind: String, toSearch: PackedStringArray) -> int:
-	var low = 0;
-	var high: int = toSearch.size() - 1
-	while low <= high:
-		var center = low + (high - low) / 2;
-		if toSearch[center] == toFind:
-			return center
-		if toSearch[center] < toFind:
-			low = center + 1
-		else:
-			high = center - 1
-	return -1
+func _ready() -> void:
+	var dir = DirAccess.open(dictPath)
+	dir.list_dir_begin()
+	var file_name = dir.get_next()
+	while (file_name != ""):
+		dropdown.add_item(file_name)
+		file_name = dir.get_next()
+	dropdown.select(1)
 
 func _on_keyboard_on_edit() -> void:
 	var toFind = keyboard.output.text.to_lower()
-	var inNWL = Search(toFind, nwl.words)
-	var inOther = Search(toFind, other.words)
+	var inNWL = nwl.Search(toFind)
+	var inOther = other.Search(toFind)
 	output.clear()
 	if inNWL >= 0:
 		if inOther >= 0:
@@ -52,7 +50,13 @@ func _on_info_pressed() -> void:
 
 func _on_unique_pressed() -> void:
 	output.clear()
-	for word in other.words:
-		if Search(word, nwl.words) == -1:
-			output.add_text(word)
-			output.newline()
+	for word in other.uniques:
+		output.add_text(word)
+		output.newline()
+
+func _on_option_button_item_selected(index: int) -> void:
+	var text = dropdown.get_item_text(index)
+	if text == "CUSTOM":
+		pass
+	else:
+		other = load(dictPath + "/" + text)
