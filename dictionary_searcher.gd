@@ -47,7 +47,7 @@ func _on_keyboard_on_edit() -> void:
 			output.add_text("s")
 		output.add_text(" in the original text.")
 	else:
-		output.add_text(" is only in the NASPA Word List...")
+		output.add_text(" is only in NASPA Word List 2023...")
 
 func _on_info_pressed() -> void:
 	output.clear()

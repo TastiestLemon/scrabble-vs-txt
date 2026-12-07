@@ -28,9 +28,12 @@ layout_mode = 2
 alignment = 2
 
 [node name="Label" type="Label" parent="Pad" unique_id=1367934527]
-modulate = Color(0.5882353, 0.5882353, 0.5882353, 1)
 layout_mode = 2
-text = "NASPA Word List 2023 Edition © NASPA 2023"
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 10
+text = "NASPA Word List 2023 Edition © NASPA 2023
+The copy included in this app is licensed for personal use. You may not use it for any commercial purposes."
+horizontal_alignment = 2
 
 [node name="TextureButton" type="TextureButton" parent="Pad" unique_id=1636530627]
 custom_minimum_size = Vector2(40, 40)
@@ -79,10 +82,10 @@ text = "INFO"
 layout_mode = 2
 size_flags_vertical = 3
 text = "Scrabble vs TXT
-Compare a TXT against the NASPA Word List
+Compare a TXT against NASPA Word List 2023
 
 -RULES-
-Get x1 score for NWL words
+Get x1 score for NWL23 words
 Get x2 score for shared words
 Get x3 score for words unique to the TXT
 -OR-
