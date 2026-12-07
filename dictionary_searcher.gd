@@ -12,12 +12,9 @@ const dictPath = "res://Dictionary"
 var parseHelper: ParseHelper = ParseHelper.new()
 
 func _ready() -> void:
-	var dir = DirAccess.open(dictPath)
-	dir.list_dir_begin()
-	var file_name = dir.get_next()
-	while (file_name != ""):
+	var resources = ResourceLoader.list_directory(dictPath)
+	for file_name in resources:
 		dropdown.add_item(file_name)
-		file_name = dir.get_next()
 	dropdown.select(1)
 
 func _on_keyboard_on_edit() -> void:
