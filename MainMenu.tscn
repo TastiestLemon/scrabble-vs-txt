@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://x1jf1nbh8bn1"]
 
 [ext_resource type="PackedScene" uid="uid://vjv4072e4pkg" path="res://dictionary_searcher.tscn" id="2_eiy7p"]
-[ext_resource type="Resource" uid="uid://dlw12vdxx7bd6" path="res://nwl2023.tres" id="2_iwfq2"]
-[ext_resource type="Resource" uid="uid://cuyc0be7kljs5" path="res://Dictionary/shakespeare.tres" id="2_qoqlk"]
+[ext_resource type="Resource" uid="uid://dx720j7l850gy" path="res://nwl2023.res" id="2_qoqlk"]
+[ext_resource type="Resource" path="res://Dictionary/shakespeare.res" id="3_iwfq2"]
 [ext_resource type="PackedScene" uid="uid://bqfl7gm323174" path="res://Scenes/KeyboardStuff/keyboard.tscn" id="4_qoqlk"]
 
 [node name="MainMenu" type="VBoxContainer" unique_id=408508820]
@@ -14,8 +14,8 @@ grow_vertical = 2
 alignment = 1
 
 [node name="DictionarySearcher" parent="." unique_id=1900799685 node_paths=PackedStringArray("keyboard", "output", "dropdown", "fileSelect") instance=ExtResource("2_eiy7p")]
-nwl = ExtResource("2_iwfq2")
-other = ExtResource("2_qoqlk")
+nwl = ExtResource("2_qoqlk")
+other = ExtResource("3_iwfq2")
 keyboard = NodePath("../Keyboard")
 output = NodePath("../Output")
 dropdown = NodePath("../OptionParent/OptionButton")

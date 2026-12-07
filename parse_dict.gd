@@ -12,7 +12,7 @@ func ParseNWL():
 		if word.length() > 1 and word.length() <= 15:
 			write.words.append(word)
 			write.count.append(1)
-	ResourceSaver.save(write, "res://nwl2023.tres")
+	ResourceSaver.save(write, "res://nwl2023.res")
 
 func ParseDirectory(path: String):
 	var dir = DirAccess.open(startPath + "/" + path)
@@ -32,13 +32,13 @@ func ParseDirectory(path: String):
 		file_name = dir.get_next()
 	var output = parseHelper.WriteDictionary(dictionary, nwl)
 	path = path.replace("/","_").get_basename()
-	ResourceSaver.save(output, "res://dictionary/" + path + ".tres")
+	ResourceSaver.save(output, "res://dictionary/" + path + ".res")
 
 func ParseFile(path: String):
 	var dictionary: Dictionary = parseHelper.Parse(startPath + "/" + path)
 	var output = parseHelper.WriteDictionary(dictionary, nwl)
 	path = path.replace("/","_").get_basename()
-	ResourceSaver.save(output, "res://dictionary/" + path + ".tres")
+	ResourceSaver.save(output, "res://dictionary/" + path + ".res")
 	return dictionary
 
 func _ready() -> void:
