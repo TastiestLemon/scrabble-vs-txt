@@ -11,7 +11,7 @@ func WriteDictionary(dict: Dictionary, nwl: DictBase) -> DictBase:
 		write.words[i] = keys[i]
 		write.count[i] = dict[keys[i]]
 		if nwl.Search(keys[i]) == -1:
-			write.uniques.append(keys[i])
+			write.uniques.append(keys[i].to_upper())
 	return write
 
 func AddWordToDict(word: String, dict: Dictionary):
