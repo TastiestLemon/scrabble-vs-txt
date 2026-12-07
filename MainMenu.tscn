@@ -39,7 +39,7 @@ grow_horizontal = 2
 grow_vertical = 2
 allow_reselect = true
 item_count = 1
-popup/item_0/text = "CUSTOM (does not work on web)"
+popup/item_0/text = "CUSTOM (drag & drop works too)"
 popup/item_0/id = 0
 
 [node name="Pad2" type="Control" parent="." unique_id=565256590]
@@ -101,6 +101,7 @@ dialog_hide_on_ok = true
 file_mode = 0
 display_mode = 1
 access = 2
+use_native_dialog = true
 
 [connection signal="item_selected" from="OptionParent/OptionButton" to="DictionarySearcher" method="_on_option_button_item_selected"]
 [connection signal="pressed" from="HBoxContainer/Unique" to="DictionarySearcher" method="_on_unique_pressed"]

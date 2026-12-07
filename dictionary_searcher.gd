@@ -16,6 +16,12 @@ func _ready() -> void:
 	for file_name in resources:
 		dropdown.add_item(file_name)
 	dropdown.select(1)
+	get_tree().root.files_dropped.connect(files_dropped)
+
+func files_dropped(files: PackedStringArray):
+	for path in files:
+		_on_file_dialog_file_selected(path)
+		return
 
 func _on_keyboard_on_edit() -> void:
 	var toFind = keyboard.output.text.to_lower()
@@ -53,12 +59,20 @@ func _on_unique_pressed() -> void:
 		output.add_text(word)
 		output.newline()
 
+var selecting = false
 func _on_option_button_item_selected(index: int) -> void:
 	if index == 0:
-		fileSelect.popup()
+		if not selecting:
+			fileSelect.popup()
 	else:
 		var text = dropdown.get_item_text(index)
 		other = load(dictPath + "/" + text)
+		_on_unique_pressed()
 
 func _on_file_dialog_file_selected(path: String) -> void:
+	dropdown.set_item_text(0, "CUSTOM " + path)
+	selecting = true
+	dropdown.select(0)
+	selecting = false
 	other = parseHelper.ParseFull(path, nwl)
+	_on_unique_pressed()
