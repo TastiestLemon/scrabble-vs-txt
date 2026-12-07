@@ -75,4 +75,12 @@ func _on_file_dialog_file_selected(path: String) -> void:
 	dropdown.select(0)
 	selecting = false
 	other = parseHelper.ParseFull(path, nwl)
+	if other.words.size() == 0:
+		output.clear()
+		output.add_text("INVALID PATH")
+		output.newline()
+		output.add_text(path)
+		output.newline()
+		output.add_text("only TXT files are supported!")
+		return
 	_on_unique_pressed()

@@ -20,12 +20,12 @@ vertical_alignment = 1
 layout_mode = 2
 
 [node name="Clear" parent="CoreButtons" unique_id=1444279448 instance=ExtResource("3_le3he")]
-custom_minimum_size = Vector2(84, 40)
+custom_minimum_size = Vector2(100, 55)
 layout_mode = 2
 text = "CLR"
 
 [node name="Backspace" parent="CoreButtons" unique_id=1483102759 instance=ExtResource("3_le3he")]
-custom_minimum_size = Vector2(84, 40)
+custom_minimum_size = Vector2(100, 55)
 layout_mode = 2
 text = "DEL"
 
