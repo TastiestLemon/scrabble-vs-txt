@@ -39,7 +39,7 @@ grow_horizontal = 2
 grow_vertical = 2
 allow_reselect = true
 item_count = 1
-popup/item_0/text = "CUSTOM"
+popup/item_0/text = "CUSTOM (does not work on web)"
 popup/item_0/id = 0
 
 [node name="Pad2" type="Control" parent="." unique_id=565256590]
@@ -66,14 +66,20 @@ size_flags_vertical = 3
 text = "SCRABBLE vs TXT
 Compare a TXT with the NASPA Word List
 
+-RULES-
 Get x1 score for NWL words
 Get x2 score for shared words
 Get x3 score for words unique to the TXT
+-OR-
+All plays get x1 score
+Plays are only valid if they're in the selected TXT
+Plays are only validated if a player challenges them
 
+-LEGAL STUFF-
 This app uses the Developer license of the NASPA Word List
-This app parses a given TXT into a word list
-This app does not store the original TXT
-This app is meant as \"transformative use\" of the source TXT
+This app should never be sold or purchased
+This app does not store the TXT being compared against
+This app is meant as \"transformative use\" of any source TXT
 
 Contact me for questions:
 elliotthstrait@gmail.com"
