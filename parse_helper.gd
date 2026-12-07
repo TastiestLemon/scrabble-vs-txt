@@ -23,8 +23,11 @@ func AddWordToDict(word: String, dict: Dictionary):
 		dict[word] = 1
 
 func Parse(path: String) -> Dictionary:
-	var file = FileAccess.open(path, FileAccess.READ)
 	var dictionary: Dictionary = {}
+	if path.get_extension() != "txt":
+		print(path.get_extension())
+		return dictionary
+	var file = FileAccess.open(path, FileAccess.READ)
 	while not file.eof_reached():
 		var line = file.get_line().to_lower()
 		var word = ""
