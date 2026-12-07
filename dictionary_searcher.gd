@@ -5,9 +5,11 @@ extends Node
 @export var keyboard: Keyboard
 @export var output: RichTextLabel
 @export var dropdown: OptionButton
+@export var fileSelect: FileDialog
 
 @onready var OriginalText = output.text
 const dictPath = "res://Dictionary"
+var parseHelper: ParseHelper = ParseHelper.new()
 
 func _ready() -> void:
 	var dir = DirAccess.open(dictPath)
@@ -57,6 +59,9 @@ func _on_unique_pressed() -> void:
 func _on_option_button_item_selected(index: int) -> void:
 	var text = dropdown.get_item_text(index)
 	if text == "CUSTOM":
-		pass
+		fileSelect.popup()
 	else:
 		other = load(dictPath + "/" + text)
+
+func _on_file_dialog_file_selected(path: String) -> void:
+	other = parseHelper.ParseFull(path, nwl)

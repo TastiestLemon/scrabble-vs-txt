@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://vjv4072e4pkg" path="res://dictionary_searcher.tscn" id="2_eiy7p"]
 [ext_resource type="Resource" uid="uid://dlw12vdxx7bd6" path="res://nwl2023.tres" id="2_iwfq2"]
-[ext_resource type="Resource" uid="uid://dcetxb2nlcw0e" path="res://Dictionary/shakespeare.tres" id="2_qoqlk"]
+[ext_resource type="Resource" uid="uid://cuyc0be7kljs5" path="res://Dictionary/shakespeare.tres" id="2_qoqlk"]
 [ext_resource type="PackedScene" uid="uid://bqfl7gm323174" path="res://Scenes/KeyboardStuff/keyboard.tscn" id="4_qoqlk"]
 
 [node name="MainMenu" type="VBoxContainer" unique_id=408508820]
@@ -13,12 +13,13 @@ grow_horizontal = 2
 grow_vertical = 2
 alignment = 1
 
-[node name="DictionarySearcher" parent="." unique_id=1900799685 node_paths=PackedStringArray("keyboard", "output", "dropdown") instance=ExtResource("2_eiy7p")]
+[node name="DictionarySearcher" parent="." unique_id=1900799685 node_paths=PackedStringArray("keyboard", "output", "dropdown", "fileSelect") instance=ExtResource("2_eiy7p")]
 nwl = ExtResource("2_iwfq2")
 other = ExtResource("2_qoqlk")
 keyboard = NodePath("../Keyboard")
 output = NodePath("../Output")
 dropdown = NodePath("../OptionParent/OptionButton")
+fileSelect = NodePath("../FileDialog")
 
 [node name="Pad" type="Control" parent="." unique_id=913322068]
 custom_minimum_size = Vector2(0, 40)
@@ -36,6 +37,7 @@ anchor_right = 0.8
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+allow_reselect = true
 item_count = 1
 popup/item_0/text = "CUSTOM"
 popup/item_0/id = 0
@@ -85,7 +87,17 @@ layout_mode = 2
 custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
 
+[node name="FileDialog" type="FileDialog" parent="." unique_id=378933476]
+oversampling_override = 1.0
+title = "Open a File"
+initial_position = 2
+dialog_hide_on_ok = true
+file_mode = 0
+display_mode = 1
+access = 2
+
 [connection signal="item_selected" from="OptionParent/OptionButton" to="DictionarySearcher" method="_on_option_button_item_selected"]
 [connection signal="pressed" from="HBoxContainer/Unique" to="DictionarySearcher" method="_on_unique_pressed"]
 [connection signal="pressed" from="HBoxContainer/Info" to="DictionarySearcher" method="_on_info_pressed"]
 [connection signal="ON_EDIT" from="Keyboard" to="DictionarySearcher" method="_on_keyboard_on_edit"]
+[connection signal="file_selected" from="FileDialog" to="DictionarySearcher" method="_on_file_dialog_file_selected"]
