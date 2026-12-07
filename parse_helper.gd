@@ -1,7 +1,7 @@
 extends RefCounted
 class_name ParseHelper
 
-func WriteDictionary(path: String, dict: Dictionary, nwl: DictBase) -> DictBase:
+func WriteDictionary(dict: Dictionary, nwl: DictBase) -> DictBase:
 	var write = DictBase.new()
 	var keys: PackedStringArray = dict.keys()
 	keys.sort()
@@ -41,4 +41,4 @@ func Parse(path: String) -> Dictionary:
 	return dictionary
 
 func ParseFull(path: String, nwl: DictBase) -> DictBase:
-	return WriteDictionary(path, Parse(path), nwl)
+	return WriteDictionary(Parse(path), nwl)

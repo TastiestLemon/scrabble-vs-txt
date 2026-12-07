@@ -30,13 +30,13 @@ func ParseDirectory(path: String):
 				else:
 					dictionary[word] = appendDict[word]
 		file_name = dir.get_next()
-	var output = parseHelper.WriteDictionary(path, dictionary, nwl)
+	var output = parseHelper.WriteDictionary(dictionary, nwl)
 	path = path.replace("/","_").get_basename()
 	ResourceSaver.save(output, "res://dictionary/" + path + ".tres")
 
 func ParseFile(path: String):
 	var dictionary: Dictionary = parseHelper.Parse(startPath + "/" + path)
-	var output = parseHelper.WriteDictionary(path, dictionary, nwl)
+	var output = parseHelper.WriteDictionary(dictionary, nwl)
 	path = path.replace("/","_").get_basename()
 	ResourceSaver.save(output, "res://dictionary/" + path + ".tres")
 	return dictionary

@@ -54,10 +54,10 @@ func _on_unique_pressed() -> void:
 		output.newline()
 
 func _on_option_button_item_selected(index: int) -> void:
-	var text = dropdown.get_item_text(index)
-	if text == "CUSTOM":
+	if index == 0:
 		fileSelect.popup()
 	else:
+		var text = dropdown.get_item_text(index)
 		other = load(dictPath + "/" + text)
 
 func _on_file_dialog_file_selected(path: String) -> void:
