@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://vjv4072e4pkg" path="res://dictionary_searcher.tscn" id="2_eiy7p"]
 [ext_resource type="Resource" uid="uid://dx720j7l850gy" path="res://nwl2023.res" id="2_qoqlk"]
 [ext_resource type="Resource" path="res://Dictionary/shakespeare.res" id="3_iwfq2"]
+[ext_resource type="Texture2D" uid="uid://bnvjf313t3yeu" path="res://NASPA_logo.png" id="4_iwfq2"]
 [ext_resource type="PackedScene" uid="uid://bqfl7gm323174" path="res://Scenes/KeyboardStuff/keyboard.tscn" id="4_qoqlk"]
 
 [node name="MainMenu" type="VBoxContainer" unique_id=408508820]
@@ -21,9 +22,23 @@ output = NodePath("../Output")
 dropdown = NodePath("../OptionParent/OptionButton")
 fileSelect = NodePath("../FileDialog")
 
-[node name="Pad" type="Control" parent="." unique_id=913322068]
+[node name="Pad" type="HBoxContainer" parent="." unique_id=1844109272]
 custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
+alignment = 2
+
+[node name="Label" type="Label" parent="Pad" unique_id=1367934527]
+modulate = Color(0.5882353, 0.5882353, 0.5882353, 1)
+layout_mode = 2
+text = "NASPA Word List 2023 Edition © NASPA 2023"
+
+[node name="TextureButton" type="TextureButton" parent="Pad" unique_id=1636530627]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+action_mode = 0
+texture_normal = ExtResource("4_iwfq2")
+ignore_texture_size = true
+stretch_mode = 0
 
 [node name="OptionParent" type="Control" parent="." unique_id=515236784]
 custom_minimum_size = Vector2(0, 40)
@@ -63,8 +78,8 @@ text = "INFO"
 [node name="Output" type="RichTextLabel" parent="." unique_id=1565691876]
 layout_mode = 2
 size_flags_vertical = 3
-text = "SCRABBLE vs TXT
-Compare a TXT with the NASPA Word List
+text = "Scrabble vs TXT
+Compare a TXT against the NASPA Word List
 
 -RULES-
 Get x1 score for NWL words
@@ -76,10 +91,10 @@ Plays are only valid if they're in the selected TXT
 Plays are only validated if challenged ;)
 
 -LEGAL STUFF-
-This app uses the Developer license of the NASPA Word List
-This app should never be sold or purchased
-This app does not store the TXT being compared against
-This app is meant as \"transformative use\" of any source TXT
+This uses the NASPA Small Scale Application Developer / Community license
+This should never be sold or purchased
+This does not store the TXT being compared against
+This is meant as \"transformative use\" of any source TXT
 
 -TIPS-
 Select a word bank from the dropdown at the top
@@ -108,6 +123,7 @@ display_mode = 1
 access = 2
 use_native_dialog = true
 
+[connection signal="pressed" from="Pad/TextureButton" to="DictionarySearcher" method="_on_texture_button_pressed"]
 [connection signal="item_selected" from="OptionParent/OptionButton" to="DictionarySearcher" method="_on_option_button_item_selected"]
 [connection signal="pressed" from="HBoxContainer/Unique" to="DictionarySearcher" method="_on_unique_pressed"]
 [connection signal="pressed" from="HBoxContainer/Info" to="DictionarySearcher" method="_on_info_pressed"]

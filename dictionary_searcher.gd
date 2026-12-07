@@ -47,7 +47,7 @@ func _on_keyboard_on_edit() -> void:
 			output.add_text("s")
 		output.add_text(" in the original text.")
 	else:
-		output.add_text(" is only in the NWL dictionary...")
+		output.add_text(" is only in the NASPA Word List...")
 
 func _on_info_pressed() -> void:
 	output.clear()
@@ -84,3 +84,6 @@ func _on_file_dialog_file_selected(path: String) -> void:
 		output.add_text("only TXT files are supported!")
 		return
 	_on_unique_pressed()
+
+func _on_texture_button_pressed() -> void:
+	OS.shell_open("https://www.scrabbleplayers.org")
