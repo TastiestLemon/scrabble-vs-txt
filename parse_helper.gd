@@ -31,13 +31,20 @@ func Parse(path: String) -> Dictionary:
 	while not file.eof_reached():
 		var line = file.get_line().to_lower()
 		var word = ""
+		var contraction = false
 		for letter in line:
-			if letter < "a" or letter > "z":
-				AddWordToDict(word, dictionary)
+			if letter == "'" or letter == "-":
+				contraction = true
+			elif letter < "a" or letter > "z":
+				if not contraction:
+					AddWordToDict(word, dictionary)
+				contraction = false
 				word = ""
 			else:
 				word += letter
-		AddWordToDict(word, dictionary)
+		if not contraction:
+			AddWordToDict(word, dictionary)
+		contraction = false
 	return dictionary
 
 func ParseFull(path: String, nwl: DictBase) -> DictBase:
